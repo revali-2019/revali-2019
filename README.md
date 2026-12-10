@@ -1,6 +1,6 @@
 ### Hi, I'm Badri 👋
 
-Technology executive who still ships code. I led platform engineering at **Fanatics** (order management, fulfillment and integration behind ~$2B of business; grew the team from 6 to ~60), and before that spent ten years in bank technology at **UBS** and **Lloyds**. Since 2025 I build every day with AI coding agents through **[Aether Technology Services](https://github.com/Aether-Technology-Services)**.
+Technology executive who ships code. I led platform engineering at **Fanatics** (order management, fulfillment and integration behind ~$2B of business; grew the team from 6 to ~60), and before that spent ten years in bank technology at **UBS** and **Lloyds**. Since 2025 I build every day with AI coding agents through **[Aether Technology Services](https://github.com/Aether-Technology-Services)**.
 
 **What I build now**
 - 🛡️ **Agents with guardrails**: agents can act, but only inside limits enforced in plain code, with a human approving anything big and every step logged.
