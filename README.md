@@ -15,6 +15,4 @@ Technology executive who still ships code. I led platform engineering at **Fanat
 
 📍 Stamford, CT · [LinkedIn](https://www.linkedin.com/in/bramamoorthy) · open to engineering leadership and hands-on AI roles
 
-3. Pins: on your profile → Customize your pins → untick evo_dm → tick auto-agents-authority. Add the Builder Day repo tomorrow.
-
 After the trust-score work is done (Dec 11–13), I'll update the Featured line to point to earned-authority-app in the Aether org.
