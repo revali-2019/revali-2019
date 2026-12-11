@@ -1,4 +1,4 @@
-<img src="./assets/hero.svg" width="100%" alt="Badri Ramamoorthy: 20 years running platforms on Wall Street and in global e-commerce, leading enterprise architecture, master data and digital asset management, supply chain, order management, B2B integrations, program and portfolio management, multi-cloud platforms and technology teams; worked at UBS, Lloyds Banking Group and Fanatics; now ships AI products through Aether Tech: Hackathon Diary, agents with guardrails, a trading fleet, Kriti Studio and Isai-Koodam.">
+<img src="./assets/hero.svg" width="100%" alt="Badri Ramamoorthy: 20 years running platforms on Wall Street and in global e-commerce, leading enterprise architecture, master data and digital asset management, supply chain, order management, B2B integrations, program and portfolio management, multi-cloud platforms and technology teams; worked at UBS, Lloyds Banking Group, Fanatics, TCS (Tata Consultancy Services) and Dell; now ships AI products through Aether Tech: Hackathon Diary, agents with guardrails, a trading fleet, Kriti Studio and Isai-Koodam.">
 
 ### Shipping now
 

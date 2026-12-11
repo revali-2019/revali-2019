@@ -239,6 +239,34 @@ def v_bank():
     return "".join(b), ""
 
 
+# ---------- employer logos (files in tools/logos, see SOURCES.md) ----------
+import base64
+
+LOGOS = {  # file, crop viewBox inside the file's own picture size (w, h), fill for one-colour icons, full-bleed
+    "ubs": ("ubs.svg", (300, 109.937), "0 2 100 100", None, False),
+    "lloyds": ("lloyds.svg", (316, 316), "0 0 316 316", None, True),
+    "fanatics": ("fanatics.svg", (233.064, 48.4559), "0 -1.5 51 51", None, False),
+    "tcs": ("tcs.svg", (24, 24), "0 0 24 24", "#EE3984", False),
+    "dell": ("dell.svg", (24, 24), "0 0 24 24", "#007DB8", False),
+}
+
+
+def logo_badge(key, x, y, size):
+    """White rounded badge with the company mark, embedded as a data URI (GitHub blocks outside images)."""
+    fname, (iw, ih), crop, fill, bleed = LOGOS[key]
+    raw = (Path(__file__).resolve().parent / "logos" / fname).read_text()
+    if fill:
+        raw = raw.replace("<svg ", f'<svg fill="{fill}" ', 1)
+    uri = "data:image/svg+xml;base64," + base64.b64encode(raw.encode()).decode()
+    cid = f"clip-{key}"
+    pad = 0 if bleed else 2.5
+    inner = size - 2 * pad
+    return (f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="5"/></clipPath>'
+            f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="5" fill="#ffffff"/>'
+            f'<g clip-path="url(#{cid})"><svg x="{x + pad}" y="{y + pad}" width="{inner}" height="{inner}" viewBox="{crop}" '
+            f'preserveAspectRatio="xMidYMid meet"><image width="{iw}" height="{ih}" href="{uri}"/></svg></g>')
+
+
 # ---------- compact cards (subtle front page) ----------
 
 def mini(name, num, status, title, lines, metrics, color, alt=""):
@@ -330,11 +358,12 @@ def hero():
     # where I've worked: company pills under the focus list
     b.append(f'<text x="40" y="514" class="mono" font-size="11" fill="{DIM}">WHERE I HAVE WORKED</text>')
     x = 40
-    for co in ["UBS", "Lloyds Banking Group", "Fanatics"]:
-        pw = len(co) * 7.4 + 34
+    for co, logo in [("UBS", "ubs"), ("Lloyds Banking Group", "lloyds"), ("Fanatics", "fanatics"),
+                     ("TCS", "tcs"), ("Dell", "dell")]:
+        pw = len(co) * 7.0 + 46
         b.append(f'<rect x="{x}" y="528" width="{pw:.0f}" height="28" rx="14" fill="none" stroke="{AMBER}"/>'
-                 f'<circle cx="{x + 15}" cy="542" r="3" fill="{AMBER}"/>'
-                 f'<text x="{x + 25}" y="546.5" font-size="12.5" font-weight="600" fill="{INK}">{escape(co)}</text>')
+                 + logo_badge(logo, x + 5, 532, 20) +
+                 f'<text x="{x + 32}" y="546.5" font-size="12.5" font-weight="600" fill="{INK}">{escape(co)}</text>')
         x += pw + 10
     b.append(f'<rect x="555" y="{hub_y - 50}" width="190" height="100" rx="12" fill="#1b263a" stroke="{AMBER}" stroke-width="2"/>'
              f'<text x="650" y="{hub_y - 16}" text-anchor="middle" font-size="16" font-weight="700" fill="{AMBER}">Aether Tech</text>'
@@ -350,7 +379,7 @@ def hero():
                  f'<text x="822" y="{y + 4.5}" font-size="12.5" fill="{INK}">{escape(t)}</text>')
     b.append(f'<circle cx="862" cy="62" r="4" fill="{GREEN}"/><text x="872" y="66" font-size="11" fill="{MUTED}">live</text>'
              f'<circle cx="910" cy="62" r="4" fill="{BLUE}"/><text x="920" y="66" font-size="11" fill="{MUTED}">private</text>')
-    alt = ('Badri Ramamoorthy: 20 years running platforms on Wall Street and in global e-commerce, leading enterprise architecture, master data and digital asset management, supply chain, order management, B2B integrations, program and portfolio management, multi-cloud platforms and technology teams; worked at UBS, Lloyds Banking Group and Fanatics; now ships AI products through Aether Tech: Hackathon Diary, agents with guardrails, a trading fleet, Kriti Studio and Isai-Koodam.')
+    alt = ('Badri Ramamoorthy: 20 years running platforms on Wall Street and in global e-commerce, leading enterprise architecture, master data and digital asset management, supply chain, order management, B2B integrations, program and portfolio management, multi-cloud platforms and technology teams; worked at UBS, Lloyds Banking Group, Fanatics, TCS (Tata Consultancy Services) and Dell; now ships AI products through Aether Tech: Hackathon Diary, agents with guardrails, a trading fleet, Kriti Studio and Isai-Koodam.')
     (OUT / "hero.svg").write_text(svg(w, h, "".join(b), "", alt))
 
 
