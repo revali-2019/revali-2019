@@ -380,7 +380,7 @@ def hero():
     b.append(f'<circle cx="862" cy="62" r="4" fill="{GREEN}"/><text x="872" y="66" font-size="11" fill="{MUTED}">live</text>'
              f'<circle cx="910" cy="62" r="4" fill="{BLUE}"/><text x="920" y="66" font-size="11" fill="{MUTED}">private</text>')
     alt = ('Badri Ramamoorthy: 20 years running platforms on Wall Street and in global e-commerce, leading enterprise architecture, master data and digital asset management, supply chain, order management, B2B integrations, program and portfolio management, multi-cloud platforms and technology teams; worked at UBS, Lloyds Banking Group, Fanatics, TCS (Tata Consultancy Services) and Dell; now ships AI products through Aether Tech: Hackathon Diary, agents with guardrails, a trading fleet, Kriti Studio and Isai-Koodam.')
-    (OUT / "hero.svg").write_text(svg(w, h, "".join(b), "", alt))
+    (OUT / "banner.svg").write_text(svg(w, h, "".join(b), "", alt))
 
 
 def stack():
